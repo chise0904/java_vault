@@ -1,0 +1,19 @@
+# Vault Auto-Generated Configuration
+# Generated at: {{ timestamp }}
+
+# Database Configuration from Vault
+{{ with secret "secret/data/finance/database" }}
+database.url={{ .Data.data.url }}
+database.username={{ .Data.data.username }}
+database.password={{ .Data.data.password }}
+{{ end }}
+
+# API Configuration from Vault
+{{ with secret "secret/data/finance/api" }}
+api.key={{ .Data.data.key }}
+api.secret={{ .Data.data.secret }}
+{{ end }}
+
+# Application Environment
+app.env=production
+app.vault.enabled=true

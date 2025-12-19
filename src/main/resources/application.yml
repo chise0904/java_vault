@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: vault-demo-api
+
+# 預設配置
+app:
+  env: local
+  version: 1.0.0
+
+# 這些值會被 Vault 覆寫
+database:
+  url: default-url
+  username: default-user
+  password: default-password
+
+api:
+  key: default-api-key
+  secret: default-secret
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

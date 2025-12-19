@@ -1,0 +1,12 @@
+target/
+.git/
+.gitignore
+*.md
+.DS_Store
+config/
+certs/
+creds/
+shared-secrets/
+docker-compose.yml
+Dockerfile
+*.log

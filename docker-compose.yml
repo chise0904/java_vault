@@ -1,0 +1,46 @@
+services:
+  vault-agent:
+    image: hashicorp/vault:1.13.3
+    container_name: vault-agent
+    restart: always
+    user: "1002:2000"
+    volumes:
+      - ./config/agent-config.hcl:/vault/config/agent-config.hcl:ro
+      - ./certs:/vault/config/certs:ro
+      - ./creds:/vault/config/creds:ro
+      - ./shared-secrets:/vault/secrets:Z
+    entrypoint: vault agent -config=/vault/config/agent-config.hcl
+    extra_hosts:
+      - "vault-server:10.140.0.3"
+    networks:
+      - vault-net
+
+  java-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vault-demo-api:latest
+    container_name: vault-demo-api
+    restart: on-failure
+    user: "1003:2000"
+    depends_on:
+      - vault-agent
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./shared-secrets:/app/config:ro,Z
+    environment:
+      - JAVA_OPTS=-Xmx512m -Xms256m
+      - SPRING_PROFILES_ACTIVE=prod
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - vault-net
+
+networks:
+  vault-net:
+    driver: bridge
