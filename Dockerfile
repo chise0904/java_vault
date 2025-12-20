@@ -36,8 +36,8 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
 EXPOSE 8080
 
 # 使用外部配置文件啟動
-ENTRYPOINT ["java", \
+CMD ["java", \
     "-Djava.security.egd=file:/dev/./urandom", \
-    "-Dspring.config.additional-location=file:/app/config/", \
     "-jar", \
-    "app.jar"]
+    "/app/app.jar", \
+    "--spring.config.additional-location=file:/app/config/"]
