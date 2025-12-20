@@ -42,6 +42,9 @@ curl http://localhost:8080/api/v1/config/database | jq
 
 # 查看 API 配置
 curl http://localhost:8080/api/v1/config/api | jq
+
+
+curl -X POST http://localhost:8080/actuator/refresh
 ```
 
 ## 可用端點
